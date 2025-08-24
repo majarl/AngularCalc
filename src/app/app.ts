@@ -1,9 +1,11 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import {Strimmel} from './strimmel/strimmel';
+import {Numpad} from './numpad/numpad';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, Strimmel, Numpad],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
