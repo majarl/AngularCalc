@@ -11,25 +11,30 @@ import {FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
 })
 export class Numpad {
 
-  numpadForm: FormGroup;
+  numberRegister1: string[] = [];
+  numberRegister2: string[] = [];
+  currentOperation: string = "";
 
-  constructor(private formBuilder: FormBuilder) {
-    this.numpadForm = formBuilder.group({
-      button0: [false],
-      button1: [false],
-      button2: [false],
-      button3: [false],
-      button4: [false],
-      button5: [false],
-      button6: [false],
-      button7: [false],
-      button8: [false],
-      button9: [false],
-    });
+  constructor() {
   }
 
-  onClicking(val: number) {
-    console.log("Typed: ", val);
+  onClicking(val: string) {
+    this.numberRegister1.push(val)
+    console.log("Typed: ", val, this.numberRegister1);
   }
 
+  prepareOperation(operation: string) {
+    this.numberRegister2 = this.numberRegister1;
+    this.numberRegister1 = [];
+    this.currentOperation = operation;
+  }
+
+  calc() {
+    console.log("Calculate: ");
+    console.log("numberRegister1", this.numberRegister1);
+    console.log("numberRegister2", this.numberRegister2);
+    console.log("operation", this.currentOperation);
+  }
+
+ 
 }
