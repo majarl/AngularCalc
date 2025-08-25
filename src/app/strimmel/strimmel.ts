@@ -15,7 +15,7 @@ export class Strimmel implements OnInit {
     constructor(private calculationService: CalculationService) { }
 
     ngOnInit(): void {
-      this.calculationService.values$.subscribe(data => {
+      this.calculationService.obsDisplay$.subscribe(data => {
         this.toDisp = data;
       })
     }

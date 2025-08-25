@@ -9,15 +9,15 @@ export class CalculationService {
   reg2: string[] = [];
   currentOp: string = "";
 
-  private something: BehaviorSubject<string> = new BehaviorSubject("Hello");
-  values$: Observable<string> = this.something.asObservable();
+  private renderedDisplay: BehaviorSubject<string> = new BehaviorSubject("Hello");
+  obsDisplay$: Observable<string> = this.renderedDisplay.asObservable();
 
 
   constructor() { }
 
   addToReg(token: string) {
     this.reg1.push(token);
-    this.something.next(token);
+    this.renderedDisplay.next(token);
   }
 
   setCurrentOp(op: string) {
