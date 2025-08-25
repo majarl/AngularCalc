@@ -10,7 +10,7 @@ import { CalculationService } from '../calculation-service';
   styleUrl: './strimmel.css'
 })
 export class Strimmel implements OnInit {
-    toDisp: string = "";
+    toDisp: string[] = ["", ""];
 
     constructor(private calculationService: CalculationService) { }
 

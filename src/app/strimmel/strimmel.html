@@ -1,2 +1,5 @@
 <p>Strimmel</p>
-<p>Reg1: {{ toDisp }}</p>
+
+@for (line of toDisp; track $index) {
+  <p><em>{{ $index }}:</em> {{ line }}</p>
+}

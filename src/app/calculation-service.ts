@@ -9,21 +9,22 @@ export class CalculationService {
   reg2: string[] = [];
   currentOp: string = "";
 
-  private renderedDisplay: BehaviorSubject<string> = new BehaviorSubject("Hello");
-  obsDisplay$: Observable<string> = this.renderedDisplay.asObservable();
+  private renderedDisplay: BehaviorSubject<string[]> = new BehaviorSubject(["Ready", "To work"]);
+  obsDisplay$: Observable<string[]> = this.renderedDisplay.asObservable();
 
 
   constructor() { }
 
   addToReg(token: string) {
     this.reg1.push(token);
-    this.renderedDisplay.next(token);
+    this.renderDisplay();
   }
 
   setCurrentOp(op: string) {
     this.currentOp = op;
     this.reg2 = this.reg1;
     this.reg1 = [];
+    this.renderDisplay();
   }
 
   doCalc() {
@@ -36,6 +37,7 @@ export class CalculationService {
         this.reg1 = r.toString().split("");
         this.reg2 = [];
         this.currentOp = "";
+        this.renderDisplay();
         break;
       }
       default: {
@@ -61,8 +63,13 @@ export class CalculationService {
     console.log("operation: ", this.currentOp);
   }
 
-  getRegister1(): Observable<string[]> {
-    return of(this.reg1)
+  private renderDisplay() {
+    let disp: string[] = [
+      this.reg1.join(""),
+      this.reg2.join(""),
+    ];
+    this.renderedDisplay.next(disp);
   }
+
 
 }
