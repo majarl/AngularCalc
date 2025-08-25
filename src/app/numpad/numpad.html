@@ -1,8 +1,29 @@
 <form>
-  @for (aNumberButton of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]; track $index) {
-    <button type="button" (click)="onClicking(aNumberButton.toString())" >{{ aNumberButton }}</button>
-  }
-  <button type="button" (click)="onClicking('.')">.</button>
-  <button type="button" (click)="prepareOperation('+')">+</button>
-  <button type="button" (click)="calc()">=</button>
+  <p class="numpad_line">
+    @for (aNumberButton of [7, 8, 9]; track $index) {
+      <button type="button" class="number_button" (click)="onClicking(aNumberButton.toString())" >{{ aNumberButton }}</button>
+    }
+  </p>
+  <p class="numpad_line">
+    @for (aNumberButton of [4, 5, 6]; track $index) {
+      <button type="button" class="number_button" (click)="onClicking(aNumberButton.toString())" >{{ aNumberButton }}</button>
+    }
+  </p>
+  <p class="numpad_line">
+    @for (aNumberButton of [1, 2, 3]; track $index) {
+      <button type="button" class="number_button" (click)="onClicking(aNumberButton.toString())" >{{ aNumberButton }}</button>
+    }
+    <button type="button" class="operation_button" (click)="prepareOperation('+')">+</button>
+  </p>
+
+  <p class="numpad_line">
+    @for (aNumberButton of [0]; track $index) {
+      <button type="button" class="number_button" (click)="onClicking(aNumberButton.toString())" >{{ aNumberButton }}</button>
+    }
+    <button type="button" class="number_button" (click)="onClicking('.')">.</button>
+    <button type="button" class="equals_button" (click)="calc()">=</button>
+  </p>
+
+
+
 </form>

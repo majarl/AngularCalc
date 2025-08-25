@@ -22,12 +22,10 @@ export class Numpad {
 
   prepareOperation(operation: string) {
     this.calculationService.setCurrentOp(operation);
-    this.calculationService.logState();
   }
 
   calc() {
     this.calculationService.doCalc();
-    this.calculationService.logState();
   }
 
 
