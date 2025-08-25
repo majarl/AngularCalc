@@ -65,8 +65,8 @@ export class CalculationService {
 
   private renderDisplay() {
     let disp: string[] = [
-      this.reg1.join(""),
       this.reg2.join(""),
+      this.reg1.join(""),
     ];
     this.renderedDisplay.next(disp);
   }
