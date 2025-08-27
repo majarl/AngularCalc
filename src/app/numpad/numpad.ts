@@ -13,7 +13,7 @@ import {CalcRemoteService} from '../calc-remote-service';
 })
 export class Numpad {
 
-  constructor(private calculationService: CalcRemoteService) {
+  constructor(private calculationService: CalculationService) {
   }
 
   onClicking(val: string) {
@@ -25,8 +25,7 @@ export class Numpad {
   }
 
   calc() {
-    this.calculationService.doRemoteCalc();
-    // this.calculationService.testConnection();
+    this.calculationService.doCalc();
   }
 
 

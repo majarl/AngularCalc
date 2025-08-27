@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import {BehaviorSubject, Observable, of} from 'rxjs';
+import {BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +10,7 @@ export class CalculationService {
   currentOp: string = "";
 
   private renderedDisplay: BehaviorSubject<string[]> = new BehaviorSubject(["Ready", "To work"]);
-  obsDisplay$: Observable<string[]> = this.renderedDisplay.asObservable();
+  onDisplay$: Observable<string[]> = this.renderedDisplay.asObservable();
 
 
   constructor() { }
@@ -64,6 +64,7 @@ export class CalculationService {
   }
 
   private renderDisplay() {
+    console.log("renderDisplay");
     let disp: string[] = [
       this.reg2.join(""),
       this.reg1.join(""),

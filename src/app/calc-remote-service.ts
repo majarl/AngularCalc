@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import {HttpClient, HttpParams} from '@angular/common/http';
+import {HttpClient} from '@angular/common/http';
 import {BehaviorSubject, Observable} from 'rxjs';
 
 interface CalculationResponse {
@@ -23,7 +23,7 @@ export class CalcRemoteService {
   error = "";
 
   private renderedDisplay: BehaviorSubject<string[]> = new BehaviorSubject(["Ready", "To work"]);
-  obsDisplay$: Observable<string[]> = this.renderedDisplay.asObservable();
+  onDisplay$: Observable<string[]> = this.renderedDisplay.asObservable();
 
   constructor(private http: HttpClient) { }
 
@@ -52,7 +52,7 @@ export class CalcRemoteService {
     this.renderedDisplay.next(disp);
   }
 
-  doRemoteCalc() {
+  doCalc() {
     let params = {
       "left": this.reg2.join(""),
       "right": this.reg1.join(""),
@@ -75,7 +75,6 @@ export class CalcRemoteService {
       this.reg1 = ["Error", err.toString()];
       this.renderDisplay();
     });
-
   }
 
 }
