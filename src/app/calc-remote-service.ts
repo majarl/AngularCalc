@@ -2,6 +2,15 @@ import { Injectable } from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
 import {BehaviorSubject, Observable} from 'rxjs';
 
+interface CalculationResponse {
+  err_msg: string;
+  left: string;
+  operation: string;
+  result: number;
+  right: string;
+  valid: boolean;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -11,6 +20,7 @@ export class CalcRemoteService {
   reg1: string[] = [];
   reg2: string[] = [];
   currentOp: string = "";
+  error = "";
 
   private renderedDisplay: BehaviorSubject<string[]> = new BehaviorSubject(["Ready", "To work"]);
   obsDisplay$: Observable<string[]> = this.renderedDisplay.asObservable();
@@ -18,6 +28,11 @@ export class CalcRemoteService {
   constructor(private http: HttpClient) { }
 
   addToReg(token: string) {
+    if (this.error !== "") {
+      this.reg1 = [];
+      this.error = "";
+    }
+
     this.reg1.push(token);
     this.renderDisplay();
   }
@@ -37,15 +52,30 @@ export class CalcRemoteService {
     this.renderedDisplay.next(disp);
   }
 
-  doRemoteCalc(): Observable<any> {
-    let httpParams = new HttpParams();
-    httpParams.set("left", this.reg1.join(""));
-    httpParams.set("right", this.reg2.join(""));
-    httpParams.set("operation", this.currentOp);
+  doRemoteCalc() {
+    let params = {
+      "left": this.reg2.join(""),
+      "right": this.reg1.join(""),
+      "operation": this.currentOp,
+    }
 
-    let response = this.http.get(this.url, {params: httpParams});
-    console.log("Response: ", response);
-    return response;
+    this.http.get<CalculationResponse>(this.url, {params: params}).subscribe(resp => {
+      if (!resp.valid) {
+        console.log(resp.err_msg);
+        this.reg1 = [resp.err_msg];
+        this.error = resp.err_msg;
+      } else {
+        this.reg1 = resp.result.toString().split("");
+        this.reg2 = [];
+        this.currentOp = "";
+      }
+      this.renderDisplay();
+    }, err => {
+      console.error(err);
+      this.reg1 = ["Error", err.toString()];
+      this.renderDisplay();
+    });
+
   }
 
 }

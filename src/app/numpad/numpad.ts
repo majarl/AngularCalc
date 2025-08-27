@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import {FormBuilder, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import { CalculationService } from '../calculation-service';
+import {CalcRemoteService} from '../calc-remote-service';
 
 @Component({
   selector: 'app-numpad',
@@ -12,8 +13,7 @@ import { CalculationService } from '../calculation-service';
 })
 export class Numpad {
 
-  constructor(private calculationService: CalculationService,
-              private formBuilder: FormBuilder) {
+  constructor(private calculationService: CalcRemoteService) {
   }
 
   onClicking(val: string) {
@@ -25,7 +25,8 @@ export class Numpad {
   }
 
   calc() {
-    this.calculationService.doCalc();
+    this.calculationService.doRemoteCalc();
+    // this.calculationService.testConnection();
   }
 
 
