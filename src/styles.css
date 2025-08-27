@@ -1,1 +1,10 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+  background-color: #262f39;
+  color: #78D6A3;
+  font-family: "SF Mono", Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+h2 {
+  color: #FFCC00;
+}
+
