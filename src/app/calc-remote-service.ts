@@ -94,6 +94,4 @@ export class CalcRemoteService {
     ];
     this.renderedDisplay.next(disp);
   }
-
-
 }

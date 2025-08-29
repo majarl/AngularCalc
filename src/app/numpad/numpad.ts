@@ -13,7 +13,7 @@ import {CalcRemoteService} from '../calc-remote-service';
 })
 export class Numpad {
 
-  constructor(private calculationService: CalcRemoteService) {
+  constructor(private calculationService: CalculationService) {
   }
 
   typeDigit(val: string) {

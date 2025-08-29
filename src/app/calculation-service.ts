@@ -8,6 +8,7 @@ export class CalculationService {
   reg1: string[] = [];
   reg2: string[] = [];
   currentOp: string = "";
+  error: string = "";
 
   private renderedDisplay: BehaviorSubject<string[]> = new BehaviorSubject(["Ready", "To work"]);
   onDisplay$: Observable<string[]> = this.renderedDisplay.asObservable();
@@ -60,6 +61,33 @@ export class CalculationService {
     this.renderDisplay();
   }
 
+  allClear() {
+    this.reg1 = [];
+    this.reg2 = [];
+    this.currentOp = "";
+    this.error = "";
+    this.renderDisplay();
+  }
+
+  clear() {
+    this.reg1 = [];
+    this.renderDisplay();
+  }
+
+  backSpace() {
+    this.reg1.pop();
+    this.renderDisplay();
+  }
+
+  private renderDisplay() {
+    let disp: string[] = [
+      this.reg2.join(""),
+      this.reg1.join(""),
+    ];
+    this.renderedDisplay.next(disp);
+  }
+
+
   private convertToNumber(reg: string[]): number {
     let nString = reg.join('');
     let n: number = Number(nString);
@@ -75,15 +103,6 @@ export class CalculationService {
     console.log("reg1: ", this.reg1);
     console.log("reg2: ", this.reg2);
     console.log("operation: ", this.currentOp);
-  }
-
-  private renderDisplay() {
-    console.log("renderDisplay");
-    let disp: string[] = [
-      this.reg2.join(""),
-      this.reg1.join(""),
-    ];
-    this.renderedDisplay.next(disp);
   }
 
 
