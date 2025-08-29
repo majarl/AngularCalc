@@ -13,10 +13,10 @@ import {CalcRemoteService} from '../calc-remote-service';
 })
 export class Numpad {
 
-  constructor(private calculationService: CalculationService) {
+  constructor(private calculationService: CalcRemoteService) {
   }
 
-  onClicking(val: string) {
+  typeDigit(val: string) {
     this.calculationService.addToReg(val);
   }
 
@@ -26,6 +26,18 @@ export class Numpad {
 
   calc() {
     this.calculationService.doCalc();
+  }
+
+  allClear(): void {
+    this.calculationService.allClear();
+  }
+
+  clear(): void {
+    this.calculationService.clear();
+  }
+
+  backSpace(): void {
+    this.calculationService.backSpace();
   }
 
 

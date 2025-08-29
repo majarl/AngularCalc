@@ -44,14 +44,6 @@ export class CalcRemoteService {
     this.renderDisplay();
   }
 
-  private renderDisplay() {
-    let disp: string[] = [
-      this.reg2.join(""),
-      this.reg1.join(""),
-    ];
-    this.renderedDisplay.next(disp);
-  }
-
   doCalc() {
     let params = {
       "left": this.reg2.join(""),
@@ -76,5 +68,32 @@ export class CalcRemoteService {
       this.renderDisplay();
     });
   }
+
+  allClear() {
+    this.reg1 = [];
+    this.reg2 = [];
+    this.currentOp = "";
+    this.error = "";
+    this.renderDisplay();
+  }
+
+  clear() {
+    this.reg1 = [];
+    this.renderDisplay();
+  }
+
+  backSpace() {
+    this.reg1.pop();
+    this.renderDisplay();
+  }
+
+  private renderDisplay() {
+    let disp: string[] = [
+      this.reg2.join(""),
+      this.reg1.join(""),
+    ];
+    this.renderedDisplay.next(disp);
+  }
+
 
 }

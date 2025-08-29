@@ -13,7 +13,7 @@ import {CalcRemoteService} from '../calc-remote-service';
 export class Strimmel implements OnInit {
     toDisp: string[] = ["", ""];
 
-    constructor(private calculationService: CalculationService) { }
+    constructor(private calculationService: CalcRemoteService) { }
 
     ngOnInit(): void {
       this.calculationService.onDisplay$.subscribe(data => {

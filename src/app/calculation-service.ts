@@ -53,7 +53,7 @@ export class CalculationService {
         break;
       }
     }
-    
+
     this.reg1 = r.toString().split("");
     this.reg2 = [];
     this.currentOp = "";
