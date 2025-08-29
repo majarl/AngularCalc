@@ -31,19 +31,33 @@ export class CalculationService {
     let number1 = this.convertToNumber(this.reg1);
     let number2 = this.convertToNumber(this.reg2);
 
+    let r: number = NaN;
     switch (this.currentOp) {
       case "+": {
-        let r: number = number1 + number2;
-        this.reg1 = r.toString().split("");
-        this.reg2 = [];
-        this.currentOp = "";
-        this.renderDisplay();
+        r = number1 + number2;
+        break;
+      }
+      case "-": {
+        r = number2 - number1;
+        break;
+      }
+      case "*": {
+        r = number1 * number2;
+        break;
+      }
+      case "/": {
+        r = number2 / number1;
         break;
       }
       default: {
         break;
       }
     }
+    
+    this.reg1 = r.toString().split("");
+    this.reg2 = [];
+    this.currentOp = "";
+    this.renderDisplay();
   }
 
   private convertToNumber(reg: string[]): number {

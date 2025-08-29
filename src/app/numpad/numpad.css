@@ -27,6 +27,7 @@
 
 .equals_button {
   width: 50px;
+  margin-right: 10px;
   border: 1px solid rgb(150, 150, 150);
   background-color: rgb(255, 200, 0);
 }
