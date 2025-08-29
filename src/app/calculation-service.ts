@@ -5,30 +5,30 @@ import {BehaviorSubject, Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class CalculationService {
-  reg1: string[] = [];
-  reg2: string[] = [];
-  currentOp: string = "";
-  error: string = "";
+  public reg1: string[] = [];
+  public reg2: string[] = [];
+  public currentOp: string = "";
+  public error: string = "";
 
-  private renderedDisplay: BehaviorSubject<string[]> = new BehaviorSubject(["Ready", "To work"]);
-  onDisplay$: Observable<string[]> = this.renderedDisplay.asObservable();
+  public renderedDisplay: BehaviorSubject<string[]> = new BehaviorSubject(["Ready", "To work"]);
+  public onDisplay$: Observable<string[]> = this.renderedDisplay.asObservable();
 
 
   constructor() { }
 
-  addToReg(token: string) {
+  public addToReg(token: string) {
     this.reg1.push(token);
     this.renderDisplay();
   }
 
-  setCurrentOp(op: string) {
+  public setCurrentOp(op: string) {
     this.currentOp = op;
     this.reg2 = this.reg1;
     this.reg1 = [];
     this.renderDisplay();
   }
 
-  doCalc() {
+  public doCalc() {
     let number1 = this.convertToNumber(this.reg1);
     let number2 = this.convertToNumber(this.reg2);
 
@@ -61,7 +61,7 @@ export class CalculationService {
     this.renderDisplay();
   }
 
-  allClear() {
+  public allClear() {
     this.reg1 = [];
     this.reg2 = [];
     this.currentOp = "";
@@ -69,17 +69,17 @@ export class CalculationService {
     this.renderDisplay();
   }
 
-  clear() {
+  public clear() {
     this.reg1 = [];
     this.renderDisplay();
   }
 
-  backSpace() {
+  public backSpace() {
     this.reg1.pop();
     this.renderDisplay();
   }
 
-  private renderDisplay() {
+  public renderDisplay() {
     let disp: string[] = [
       this.reg2.join(""),
       this.reg1.join(""),
@@ -98,7 +98,7 @@ export class CalculationService {
     }
   }
 
-  logState() {
+  public logState() {
     console.log('Calculation Service:');
     console.log("reg1: ", this.reg1);
     console.log("reg2: ", this.reg2);
