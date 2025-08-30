@@ -54,12 +54,17 @@ export class CalcRemoteService extends CalculationService {
 
     this.http
       .get<CalculationResponse>(this.url, {params: params})
-      .subscribe(
-        (resp: CalculationResponse) => {
-          this.handleResponse(resp);
-        },
-        (err: HttpErrorResponse) => {
-          console.error("---- Http error: ", err);
-        });
+      .subscribe({
+        next: (resp: CalculationResponse) => {
+            console.log("Ok: ", resp);
+            this.handleResponse(resp);
+          },
+        error: (err: CalculationResponse) => {
+            console.log("ERROR 💣:", err);
+          },
+        complete: () => {
+            console.log("Calculation complete");
+          }
+      });
   }
 }
