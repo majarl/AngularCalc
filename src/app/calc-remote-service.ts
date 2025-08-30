@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
-import {HttpClient} from '@angular/common/http';
+import {HttpClient, HttpErrorResponse} from '@angular/common/http';
 import {CalculationService} from './calculation-service';
+import {Observable, catchError} from 'rxjs';
 
 interface CalculationResponse {
   err_msg: string;
@@ -51,8 +52,14 @@ export class CalcRemoteService extends CalculationService {
       "operation": this.currentOp,
     }
 
-    this.http.get<CalculationResponse>(this.url, {params: params}).subscribe(resp => {
-      this.handleResponse(resp);
-    });
+    this.http
+      .get<CalculationResponse>(this.url, {params: params})
+      .subscribe(
+        (resp: CalculationResponse) => {
+          this.handleResponse(resp);
+        },
+        (err: HttpErrorResponse) => {
+          console.error("---- Http error: ", err);
+        });
   }
 }
