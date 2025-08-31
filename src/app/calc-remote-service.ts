@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import {HttpClient, HttpErrorResponse} from '@angular/common/http';
 import {CalculationService} from './calculation-service';
-import {Observable, catchError} from 'rxjs';
 
 interface CalculationResponse {
   err_msg: string;
