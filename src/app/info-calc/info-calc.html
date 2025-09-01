@@ -1,13 +1,6 @@
-<p>info-calc works!</p>
+<p>A demo project for learning Angular.</p>
 
-<p>------</p>
-@for (item of logListSimple; track $index) {
-  <p>{{ $index }}- {{ item }}</p>
-}
-<p>------</p>
+<p>- Calc log: -----</p>
 @for (logItem of logListObs$ | async; track $index) {
-  <p> + {{ logItem }} </p>
+  <p>{{ $index }} : {{ logItem }} </p>
 }
-
-<button type="button"
-        (click)="addEntry()">Add</button>

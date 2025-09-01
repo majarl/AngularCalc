@@ -1,5 +1,6 @@
 import {Injectable} from '@angular/core';
 import {BehaviorSubject, Observable } from 'rxjs';
+import {HistoricCalcs} from './historic-calcs';
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +15,7 @@ export class CalculationService {
   public onDisplay$: Observable<string[]> = this.renderedDisplay.asObservable();
 
 
-  constructor() { }
+  constructor(public history: HistoricCalcs) { }
 
   public addToReg(token: string) {
     this.reg1.push(token);
@@ -55,6 +56,9 @@ export class CalculationService {
       }
     }
 
+    let logEntry: string = `Local result: ${number1} ${this.currentOp} ${number2} = ${r}`;
+    this.history.addLogItem(logEntry);
+
     this.reg1 = r.toString().split("");
     this.reg2 = [];
     this.currentOp = "";
@@ -88,7 +92,7 @@ export class CalculationService {
   }
 
 
-  private convertToNumber(reg: string[]): number {
+  public convertToNumber(reg: string[]): number {
     let nString = reg.join('');
     let n: number = Number(nString);
     if (isNaN(n)) {

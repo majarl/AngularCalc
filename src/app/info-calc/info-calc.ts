@@ -14,7 +14,7 @@ import {AsyncPipe} from '@angular/common';
 export class InfoCalc implements OnInit {
 
   title = "TODO";
-  public logListSimple: string[] = ["Hello"];
+  public logListSimple: string[] = [];
   public logListObs$!: Observable<string[]>;
 
   constructor(private history: HistoricCalcs) { }

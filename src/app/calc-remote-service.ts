@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import {HttpClient, HttpErrorResponse} from '@angular/common/http';
 import {CalculationService} from './calculation-service';
+import {HistoricCalcs} from './historic-calcs';
 
 interface CalculationResponse {
   err_msg: string;
@@ -17,8 +18,8 @@ interface CalculationResponse {
 export class CalcRemoteService extends CalculationService {
   url = "http://localhost:3000/calc";
 
-  constructor(private http: HttpClient) {
-    super();
+  constructor(private http: HttpClient, public override history: HistoricCalcs) {
+    super(history);
   }
 
   public override addToReg(token: string) {
@@ -41,6 +42,7 @@ export class CalcRemoteService extends CalculationService {
       this.reg2 = [];
       this.currentOp = "";
     }
+    this.history.addLogItem(`Remote result: ${resp.left} ${resp.operation} ${resp.right} = ${resp.result}`);
     this.renderDisplay();
   }
 

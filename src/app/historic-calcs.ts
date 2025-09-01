@@ -7,11 +7,7 @@ import {BehaviorSubject, Observable, of} from 'rxjs';
 export class HistoricCalcs {
   public readonly title = "Hisory here";
 
-  public listOfLogs: string[] = [
-    "One item",
-    "Another item",
-    "A third item",
-  ];
+  public listOfLogs: string[] = [];
 
 
   getListOfLogs(): string[] {
