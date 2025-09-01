@@ -5,7 +5,7 @@ import {Numpad} from './numpad/numpad';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Strimmel, Numpad, RouterLink],
+  imports: [RouterOutlet, RouterLink],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

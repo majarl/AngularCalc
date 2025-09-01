@@ -1,1 +1,13 @@
 <p>info-calc works!</p>
+
+<p>------</p>
+@for (item of logListSimple; track $index) {
+  <p>{{ $index }}- {{ item }}</p>
+}
+<p>------</p>
+@for (logItem of logListObs$ | async; track $index) {
+  <p> + {{ logItem }} </p>
+}
+
+<button type="button"
+        (click)="addEntry()">Add</button>
