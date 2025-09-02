@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import {RouterLink, RouterOutlet} from '@angular/router';
-import {Strimmel} from './strimmel/strimmel';
+import {CalcDisp} from './calc-disp/calc-disp.component';
 import {Numpad} from './numpad/numpad';
 
 @Component({

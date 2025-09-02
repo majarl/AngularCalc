@@ -4,13 +4,13 @@ import {CalcRemoteService} from '../calc-remote-service';
 
 
 @Component({
-  selector: 'app-strimmel',
+  selector: 'app-calc-disp',
   imports: [
   ],
-  templateUrl: './strimmel.html',
-  styleUrl: './strimmel.css'
+  templateUrl: './calc-disp.component.html',
+  styleUrl: './calc-disp.component.css'
 })
-export class Strimmel implements OnInit {
+export class CalcDisp implements OnInit {
     toDisp: string[] = ["", ""];
 
     constructor(private calculationService: CalculationService) { }

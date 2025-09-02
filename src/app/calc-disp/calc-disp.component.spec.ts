@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Strimmel } from './strimmel';
+import { CalcDisp } from './calc-disp.component';
 
 describe('Strimmel', () => {
-  let component: Strimmel;
-  let fixture: ComponentFixture<Strimmel>;
+  let component: CalcDisp;
+  let fixture: ComponentFixture<CalcDisp>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Strimmel]
+      imports: [CalcDisp]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(Strimmel);
+    fixture = TestBed.createComponent(CalcDisp);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
