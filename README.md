@@ -80,11 +80,18 @@ if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=3000)
 ```  
 
-To choose each change code in `class Numpad` and `
+To choose each change constructor in `class Numpad` and `class CalcDisp`. Example:
+
+```Typescript
+constructor(private calculationService: CalculationService) { } // <-- Local calc
+constructor(private calculationService: CalcRemoteService) { } // <-- Server calc
+```
 
 
+## Development
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.6.
+
 
 ## Development server
 
